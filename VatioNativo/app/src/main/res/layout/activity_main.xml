@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#12162A"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Vatio"
+            android:textColor="#F5F3ED"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="Optimizador de consumo de energía"
+            android:textColor="#9AA0C0"
+            android:textSize="12sp" />
+
+        <!-- BATERÍA -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#1D2440"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:id="@+id/tvBatteryPct"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="--%"
+                android:textColor="#F5F3ED"
+                android:textSize="34sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvBatteryStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Leyendo batería real del dispositivo…"
+                android:textColor="#F2A65A"
+                android:textSize="12sp" />
+
+            <ProgressBar
+                android:id="@+id/progressBattery"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="18dp"
+                android:layout_marginTop="10dp"
+                android:max="100"
+                android:progress="0" />
+        </LinearLayout>
+
+        <!-- MODO AHORRO -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#1D2440"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginBottom="14dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Modo ahorro de energía"
+                    android:textColor="#F5F3ED"
+                    android:textStyle="bold" />
+
+                <Switch
+                    android:id="@+id/switchEco"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Al activarlo, la app reduce su propio brillo y espacia la sincronización de datos."
+                android:textColor="#9AA0C0"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- SYNC INTELIGENTE -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#1D2440"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginBottom="14dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Actualización inteligente de datos"
+                    android:textColor="#F5F3ED"
+                    android:textStyle="bold" />
+
+                <Switch
+                    android:id="@+id/switchSync"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvNetworkType"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Red actual: detectando…"
+                android:textColor="#9AA0C0"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvSyncInterval"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#7ED9A8"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- BRILLO AUTOMÁTICO -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#1D2440"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:layout_marginBottom="14dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Brillo automático (sensor de luz real)"
+                    android:textColor="#F5F3ED"
+                    android:textStyle="bold" />
+
+                <Switch
+                    android:id="@+id/switchAutoBrightness"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvLightSensor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Sensor de luz: esperando lectura…"
+                android:textColor="#9AA0C0"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvBrightnessApplied"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#7ED9A8"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <RadioGroup
+                android:id="@+id/radioGroupLocation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/radioCasa"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:checked="true"
+                    android:text="Casa"
+                    android:textColor="#F5F3ED" />
+
+                <RadioButton
+                    android:id="@+id/radioTrabajo"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Trabajo"
+                    android:textColor="#F5F3ED" />
+
+                <RadioButton
+                    android:id="@+id/radioFuera"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Fuera"
+                    android:textColor="#F5F3ED" />
+            </RadioGroup>
+        </LinearLayout>
+
+        <!-- LOG -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ACTIVIDAD DEL SISTEMA"
+            android:textColor="#9AA0C0"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="6dp" />
+
+        <TextView
+            android:id="@+id/tvLog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#1D2440"
+            android:fontFamily="monospace"
+            android:padding="12dp"
+            android:textColor="#9AA0C0"
+            android:textSize="10.5sp" />
+
+    </LinearLayout>
+</ScrollView>
